@@ -302,8 +302,26 @@ h1, h2, h3 { scroll-margin-top: 5.5rem; }
 .pop-note { opacity: 0; }
 [data-part] { transform-box: fill-box; transform-origin: center; }
 .stat-num { display: inline-block; font-variant-numeric: tabular-nums; }
-.split-line { overflow: hidden; display: block; }
+.split-line,
+main h2 div,
+main h1 div {
+  overflow: visible !important;
+  padding-top: 0.08em;
+}
 .split-word { display: inline-block; }
+.fly-stage {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+.fly-stage .super-slot {
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 220px;
+  margin: 0;
+}
 #pain-story { position: relative; overflow: clip; }
 .story-flyer {
   position: absolute;

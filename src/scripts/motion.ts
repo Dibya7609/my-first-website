@@ -1,11 +1,10 @@
 import { gsap } from 'gsap';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, MotionPathPlugin);
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
 const loops: gsap.core.Timeline[] = [];
 
@@ -22,48 +21,59 @@ function whenVisible(target: Element, timeline: gsap.core.Timeline) {
   io.observe(target);
 }
 
+function svgOrigin(vars: gsap.TweenVars): gsap.TweenVars {
+  return { force3D: false, transformBox: 'fill-box', ...vars };
+}
+
 function shoutLoops() {
   const cards = gsap.utils.toArray<HTMLElement>('[data-shout]');
   const shoutTimelines: gsap.core.Timeline[] = [];
   cards.forEach((card, index) => {
     const body = card.querySelector('[data-part="body"]');
-    const eyes = card.querySelector('[data-part="eyes"]');
     const open = card.querySelector('[data-part="mouth-open"]');
     const shut = card.querySelector('[data-part="mouth-shut"]');
     const arms = card.querySelectorAll('[data-part="arm-l"], [data-part="arm-r"]');
+    const browL = card.querySelector('[data-part="brow-l"]');
+    const browR = card.querySelector('[data-part="brow-r"]');
     const bang = card.querySelector('[data-part="bang"]');
     const bubble = card.querySelector('[data-part="bubble"]');
     const mark = card.querySelector('.shout-mark');
-    const lines = card.querySelectorAll('.shout-lines li');
-    gsap.set(open, { opacity: 0, transformOrigin: '50% 50%' });
-    gsap.set(lines, { opacity: 0, y: 8 });
-    if (lines[0]) gsap.set(lines[0], { opacity: 1, y: 0 });
+    const lines = gsap.utils.toArray<HTMLElement>(card.querySelectorAll('.shout-lines li'));
+    let line = 0;
+    gsap.set(open, svgOrigin({ scaleY: 0.08, opacity: 1, transformOrigin: '50% 50%' }));
+    gsap.set(lines, { opacity: 0 });
+    if (lines[0]) gsap.set(lines[0], { opacity: 1 });
 
     const tl = gsap.timeline({
       repeat: -1,
-      delay: index * 0.18,
-      defaults: { ease: 'power2.inOut' },
+      delay: index * 0.28,
+      onRepeat: () => {
+        if (!lines.length) return;
+        line = (line + 1) % lines.length;
+        gsap.set(lines, { opacity: 0 });
+        gsap.set(lines[line], { opacity: 1 });
+      },
     });
-    tl.to(body, { scaleX: 1.16, scaleY: 0.84, duration: 0.16, transformOrigin: '50% 90%' }, 0)
-      .to(body, { scaleX: 0.92, scaleY: 1.12, duration: 0.18 }, 0.16)
-      .to(body, { scaleX: 1, scaleY: 1, duration: 0.22 }, 0.36)
-      .to(arms, { rotate: index % 2 ? 28 : -28, duration: 0.16, transformOrigin: '80% 80%' }, 0)
-      .to(arms, { rotate: 0, duration: 0.28 }, 0.2)
-      .to(open, { opacity: 1, duration: 0.08 }, 0.05)
-      .to(shut, { opacity: 0, duration: 0.08 }, 0.05)
-      .to(open, { opacity: 0, duration: 0.12 }, 0.42)
-      .to(shut, { opacity: 1, duration: 0.12 }, 0.42)
-      .to(eyes, { scaleY: 0.15, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: '50% 50%' }, 0.7)
-      .fromTo(bang, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, transformOrigin: '50% 50%' }, 0.02)
-      .to(bang, { opacity: 0.35, duration: 0.3 }, 0.28)
-      .fromTo(bubble, { scale: 0.86 }, { scale: 1.06, duration: 0.16, yoyo: true, repeat: 1, transformOrigin: '50% 100%' }, 0)
-      .fromTo(mark, { scale: 0.4, rotation: -12 }, { scale: 1.15, rotation: 8, duration: 0.2, transformOrigin: '50% 50%' }, 0.04);
-
-    lines.forEach((line, lineIndex) => {
-      tl.to(line, { opacity: 1, y: 0, duration: 0.18 }, lineIndex * 0.9)
-        .to(line, { opacity: 0, y: -8, duration: 0.16 }, lineIndex * 0.9 + 0.7);
-    });
-    if (lines.length) tl.to({}, { duration: 0.2 }, lines.length * 0.9);
+    tl.fromTo(bubble, { scale: 0 }, svgOrigin({ scale: 1.18, duration: 0.22, ease: 'back.out(3)' }), 0)
+      .to(bubble, svgOrigin({ scale: 1, duration: 0.12, ease: 'power2.out' }), 0.22)
+      .fromTo(body, { scaleX: 1, scaleY: 1, x: 0 }, svgOrigin({ scaleX: 1.48, scaleY: 0.58, x: 10, duration: 0.12, ease: 'power3.out', transformOrigin: '50% 100%' }), 0)
+      .to(body, svgOrigin({ scaleX: 0.72, scaleY: 1.38, x: -10, duration: 0.12, ease: 'power2.inOut', transformOrigin: '50% 100%' }), 0.12)
+      .to(body, svgOrigin({ scaleX: 1.22, scaleY: 0.8, x: 7, duration: 0.1, transformOrigin: '50% 100%' }), 0.24)
+      .to(body, svgOrigin({ scaleX: 1, scaleY: 1, x: 0, duration: 0.16, ease: 'back.out(2)', transformOrigin: '50% 100%' }), 0.36)
+      .to(arms, svgOrigin({ rotation: index % 2 ? 36 : -36, duration: 0.14, transformOrigin: '70% 90%' }), 0)
+      .to(arms, svgOrigin({ rotation: 0, duration: 0.22, ease: 'back.out(2)' }), 0.2)
+      .to(open, svgOrigin({ scaleY: 1.45, duration: 0.12, ease: 'back.out(2)', transformOrigin: '50% 50%' }), 0.02)
+      .to(shut, { opacity: 0, duration: 0.08 }, 0.02)
+      .to(open, svgOrigin({ scaleY: 0.08, duration: 0.16, transformOrigin: '50% 50%' }), 0.48)
+      .to(shut, { opacity: 1, duration: 0.1 }, 0.52)
+      .to(browL, svgOrigin({ rotation: -28, duration: 0.12, transformOrigin: '80% 80%' }), 0)
+      .to(browR, svgOrigin({ rotation: 28, duration: 0.12, transformOrigin: '20% 80%' }), 0)
+      .to([browL, browR], svgOrigin({ rotation: 0, duration: 0.2 }), 0.4)
+      .fromTo(bang, { scale: 0.2, opacity: 0 }, svgOrigin({ scale: 1.35, opacity: 1, duration: 0.16, ease: 'back.out(3)', transformOrigin: '50% 50%' }), 0)
+      .to(bang, { opacity: 0.2, duration: 0.25 }, 0.35)
+      .fromTo(mark, { scale: 0, rotation: -18 }, svgOrigin({ scale: 1.4, rotation: 10, duration: 0.2, ease: 'back.out(3)', transformOrigin: '50% 50%' }), 0.04)
+      .to(mark, svgOrigin({ scale: 1, rotation: 0, duration: 0.12 }), 0.26)
+      .to({}, { duration: 0.18 }, 0.72);
     shoutTimelines.push(tl);
     whenVisible(card, tl);
   });
@@ -85,13 +95,13 @@ function beachLoop() {
   const scene = document.querySelector('#beach-scene');
   if (!scene) return;
   const tl = gsap.timeline({ repeat: -1, defaults: { ease: 'sine.inOut' } });
-  tl.to(scene.querySelectorAll('.bather'), { scaleY: 1.04, scaleX: 0.98, duration: 1.6, yoyo: true, repeat: 1, transformOrigin: '50% 80%' }, 0)
-    .to(scene.querySelector('.umbrella'), { rotation: 7, duration: 2.2, yoyo: true, repeat: 1, transformOrigin: '50% 100%' }, 0)
-    .to(scene.querySelector('.sun'), { rotation: 28, duration: 4.4, ease: 'none', transformOrigin: '50% 50%' }, 0)
-    .to(scene.querySelectorAll('.wave'), { x: -22, duration: 2.1, yoyo: true, repeat: 1 }, 0)
-    .to(scene.querySelector('.cloud'), { x: 18, duration: 3.2, yoyo: true, repeat: 1 }, 0)
-    .to(scene.querySelectorAll('.drink'), { y: -12, rotation: 6, duration: 1.1, yoyo: true, repeat: 3, transformOrigin: '50% 80%' }, 0)
-    .to(scene.querySelector('.float-heart'), { y: -16, opacity: 0.45, duration: 1.8, yoyo: true, repeat: 1 }, 0);
+  tl.to(scene.querySelectorAll('.bather'), svgOrigin({ scaleY: 1.1, scaleX: 0.92, duration: 1.3, yoyo: true, repeat: 1, transformOrigin: '50% 100%' }), 0)
+    .to(scene.querySelector('.umbrella'), svgOrigin({ rotation: 16, duration: 1.8, yoyo: true, repeat: 1, transformOrigin: '50% 100%' }), 0)
+    .to(scene.querySelector('.sun'), svgOrigin({ rotation: 140, duration: 4, ease: 'none', transformOrigin: '50% 50%' }), 0)
+    .to(scene.querySelectorAll('.wave'), { x: -46, duration: 1.6, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0)
+    .to(scene.querySelector('.cloud'), { x: 36, duration: 2.6, yoyo: true, repeat: 1 }, 0)
+    .to(scene.querySelectorAll('.drink'), svgOrigin({ y: -24, rotation: 12, duration: 0.8, yoyo: true, repeat: 4, transformOrigin: '50% 80%' }), 0)
+    .to(scene.querySelector('.float-heart'), { y: -28, duration: 1.4, yoyo: true, repeat: 2 }, 0);
   whenVisible(scene, tl);
 }
 
@@ -99,43 +109,73 @@ function typingLoop() {
   const slot = document.querySelector('#laptop-ghost');
   if (!slot) return;
   const tl = gsap.timeline({ repeat: -1 });
-  tl.to(slot.querySelector('.hand'), { y: 7, rotation: 10, duration: 0.12, yoyo: true, repeat: 7, ease: 'power1.inOut' }, 0)
-    .to(slot.querySelector('.hand-r'), { y: 7, rotation: -8, duration: 0.12, yoyo: true, repeat: 7, ease: 'power1.inOut' }, 0.06)
-    .to(slot.querySelectorAll('.key'), { scaleY: 0.55, duration: 0.1, yoyo: true, repeat: 7, stagger: 0.05, transformOrigin: '50% 100%' }, 0)
-    .to(slot.querySelector('[data-part="glow"]'), { opacity: 0.45, duration: 0.35, yoyo: true, repeat: 3 }, 0)
-    .to(slot.querySelector('[data-part="eyes"]'), { scaleY: 0.15, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: '50% 50%' }, 1.2)
-    .to(slot.querySelectorAll('.screen-line'), { scaleX: 1, opacity: 1, duration: 0.35, stagger: 0.18, transformOrigin: '0% 50%' }, 0.2)
+  tl.to(slot.querySelector('.hand'), svgOrigin({ y: 18, rotation: 16, duration: 0.07, yoyo: true, repeat: 11, ease: 'power1.inOut' }), 0)
+    .to(slot.querySelector('.hand-r'), svgOrigin({ y: 18, rotation: -14, duration: 0.07, yoyo: true, repeat: 11, ease: 'power1.inOut' }), 0.07)
+    .to(slot.querySelectorAll('.key'), svgOrigin({ scaleY: 0.35, duration: 0.07, yoyo: true, repeat: 11, stagger: 0.04, transformOrigin: '50% 100%' }), 0)
+    .to(slot.querySelector('[data-part="glow"]'), { opacity: 0.7, duration: 0.25, yoyo: true, repeat: 5 }, 0)
+    .to(slot.querySelector('[data-part="eyes"]'), svgOrigin({ scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: '50% 50%' }), 0.9)
+    .fromTo(slot.querySelectorAll('.screen-line'), { scaleX: 0.15 }, svgOrigin({ scaleX: 1, duration: 0.28, stagger: 0.12, transformOrigin: '0% 50%' }), 0.1)
     .fromTo(
       slot.querySelectorAll('[data-part="note"]'),
-      { opacity: 0, y: 10, scale: 0.7 },
-      { opacity: 1, y: -18, scale: 1, duration: 0.45, stagger: 0.28, ease: 'back.out(1.6)' },
-      0.35,
+      { opacity: 0, y: 16, scale: 0.4 },
+      svgOrigin({ opacity: 1, y: -78, scale: 1.15, duration: 0.55, stagger: 0.22, ease: 'back.out(1.8)' }),
+      0.25,
     )
-    .to(slot.querySelectorAll('[data-part="note"]'), { opacity: 0, y: -36, duration: 0.35, stagger: 0.12 }, 1.5);
+    .to(slot.querySelectorAll('[data-part="note"]'), { opacity: 0, y: -120, duration: 0.3, stagger: 0.08 }, 1.35);
   whenVisible(slot, tl);
 }
 
 function heroLoop() {
   const slot = document.querySelector('#superhero-ghost');
-  if (!slot) return;
+  const stage = document.querySelector('#fly-stage');
+  if (!(slot instanceof HTMLElement) || !(stage instanceof HTMLElement)) return;
   const bits = slot.querySelectorAll('[data-part="cape"] path');
-  const tl = gsap.timeline({ repeat: -1, defaults: { ease: 'sine.inOut' } });
-  tl.to(slot.querySelector('[data-part="hero-body"]'), { y: -10, rotation: 4, duration: 1.1, yoyo: true, repeat: 1, transformOrigin: '50% 60%' }, 0)
-    .to(bits, { rotation: (index) => (index % 2 ? 14 : -16), duration: 0.45, yoyo: true, repeat: 3, transformOrigin: '50% 0%', stagger: 0.08 }, 0)
-    .to(slot.querySelector('[data-part="speed"]'), { x: -10, opacity: 0.2, duration: 0.35, yoyo: true, repeat: 3 }, 0);
-  whenVisible(slot, tl);
-
-  const section = slot.closest('section');
-  if (!section) return;
-  gsap.fromTo(
-    slot,
-    { x: -24 },
-    {
-      x: 36,
-      ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top 80%', end: 'bottom 30%', scrub: 0.6 },
+  bits.forEach((path, index) => {
+    gsap.to(path, svgOrigin({
+      rotation: index % 2 === 0 ? 42 : -48,
+      duration: 0.26 + index * 0.04,
+      yoyo: true,
+      repeat: -1,
+      ease: 'sine.inOut',
+      transformOrigin: '50% 0%',
+      delay: index * 0.08,
+    }));
+  });
+  gsap.to(slot.querySelector('[data-part="hero-body"]'), svgOrigin({
+    rotation: -12,
+    y: -8,
+    duration: 0.45,
+    yoyo: true,
+    repeat: -1,
+    ease: 'sine.inOut',
+    transformOrigin: '40% 45%',
+  }));
+  gsap.to(slot.querySelector('[data-part="speed"]'), {
+    x: -36,
+    opacity: 0.15,
+    scaleX: 1.8,
+    duration: 0.22,
+    yoyo: true,
+    repeat: -1,
+    ease: 'none',
+    transformOrigin: '100% 50%',
+  });
+  const travel = Math.max(180, stage.clientWidth - slot.offsetWidth - 8);
+  const flight = gsap.to(slot, {
+    duration: 2.6,
+    repeat: -1,
+    ease: 'none',
+    motionPath: {
+      path: [
+        { x: -30, y: 48 },
+        { x: travel * 0.28, y: 4 },
+        { x: travel * 0.62, y: 56 },
+        { x: travel, y: 12 },
+      ],
+      curviness: 1.35,
     },
-  );
+  });
+  whenVisible(stage, flight);
 }
 
 function storyFlight() {
@@ -211,26 +251,17 @@ function counters() {
 }
 
 function textReveals() {
+  // SplitText's line masks were clipping the tops of Nunito glyphs.
+  // Reveal the whole heading instead, and leave the letters untouched.
   document.querySelectorAll('main h2').forEach((heading) => {
-    if (!(heading instanceof HTMLElement)) return;
-    let split: SplitText;
-    try {
-      split = new SplitText(heading, {
-        type: 'words,lines',
-        mask: 'lines',
-        wordsClass: 'split-word',
-        linesClass: 'split-line',
-      });
-    } catch {
-      return;
-    }
-    gsap.from(split.words, {
-      yPercent: 110,
-      duration: 0.55,
-      stagger: 0.035,
-      ease: 'power3.out',
+    gsap.from(heading, {
+      opacity: 0,
+      y: 12,
+      duration: 0.5,
+      ease: 'power2.out',
       immediateRender: false,
-      scrollTrigger: { trigger: heading, start: 'top 90%' },
+      clearProps: 'opacity,transform',
+      scrollTrigger: { trigger: heading, start: 'top 92%' },
     });
   });
 }
