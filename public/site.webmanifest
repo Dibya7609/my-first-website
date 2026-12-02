@@ -2,12 +2,12 @@
   "name": "DoTime",
   "short_name": "DoTime",
   "description": "White-label operations support for vacation rental property managers.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#fff9f2",
   "theme_color": "#493069",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
