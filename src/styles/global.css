@@ -284,8 +284,75 @@ h1, h2, h3 { scroll-margin-top: 5.5rem; }
 .shout.crew { background: #f4effc; }
 .shout.life { background: #fff7fb; }
 .shout h3 { font-size: 1.05rem; }
-.shout-ghost { width: 112px; margin: 0 auto 0.2rem; }
+.shout-ghost { width: 132px; margin: 0 auto 0.2rem; }
 .shout-ghost svg { width: 100%; height: auto; display: block; }
+.shout-bubble { position: relative; }
+.shout-mark {
+  position: absolute;
+  right: 0.2rem;
+  top: -0.85rem;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: var(--pink);
+  line-height: 1;
+}
+[data-part="mouth-open"],
+.pop-note { opacity: 0; }
+[data-part] { transform-box: fill-box; transform-origin: center; }
+.stat-num { display: inline-block; font-variant-numeric: tabular-nums; }
+.split-line { overflow: hidden; display: block; }
+.split-word { display: inline-block; }
+#pain-story { position: relative; overflow: clip; }
+.story-flyer {
+  position: absolute;
+  top: 62%;
+  left: -150px;
+  width: 110px;
+  z-index: 3;
+  pointer-events: none;
+}
+.story-flyer svg { width: 100%; height: auto; display: block; }
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.amb-cloud { position: absolute; width: 120px; opacity: 0.8; }
+.amb-cloud { top: 18%; left: 4%; }
+.amb-cloud-b { top: 62%; right: 3%; left: auto; width: 96px; opacity: 0.7; }
+.amb-ghost { position: absolute; width: 54px; right: 6%; bottom: 12%; opacity: 0.9; }
+.amb-spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--yellow);
+  top: 22%;
+  right: 18%;
+}
+.amb-spark-b { top: 70%; left: 12%; background: var(--pink); }
+.amb-spark-c { top: 40%; left: 46%; width: 6px; height: 6px; }
+html.motion { scroll-behavior: auto; }
+html.motion .shout-lines { position: relative; min-height: 4.8em; }
+html.motion .shout-lines li {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0;
+}
 .shout-lines {
   list-style: none;
   margin: 0;
@@ -478,41 +545,6 @@ textarea { min-height: 140px; resize: vertical; }
     transition: opacity 0.6s ease, transform 0.6s ease;
     transition-delay: calc(var(--d, 0) * 60ms);
   }
-
-  .shout-ghost { animation: ghostShake 1.2s ease-in-out infinite; animation-delay: calc(var(--i) * 0.22s); }
-  .shout-lines { position: relative; min-height: 4.8em; }
-  .shout-lines li {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    margin: 0;
-    opacity: 0;
-  }
-  .cycle-4 li { animation: pop4 10s infinite; animation-delay: calc(var(--n) * 2.5s + var(--i) * 0.4s); }
-  .cycle-6 li { animation: pop6 15s infinite; animation-delay: calc(var(--n) * 2.5s + var(--i) * 0.4s); }
-  .cycle-7 li { animation: pop7 17.5s infinite; animation-delay: calc(var(--n) * 2.5s + var(--i) * 0.4s); }
-  .cycle-8 li { animation: pop8 20s infinite; animation-delay: calc(var(--n) * 2.5s + var(--i) * 0.4s); }
-
-  .umbrella { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.6s ease-in-out infinite; }
-  .wave { transform-box: fill-box; animation: wave 4.2s ease-in-out infinite; }
-  .wave-b { animation-delay: 0.4s; }
-  .sun { transform-box: fill-box; transform-origin: center; animation: shimmer 3.2s ease-in-out infinite; }
-  .drink { transform-box: fill-box; transform-origin: center bottom; animation: bob 2.5s ease-in-out infinite; }
-  .drink-b { animation-delay: 0.45s; }
-  .cloud { transform-box: fill-box; animation: drift 9s ease-in-out infinite; }
-  .cloud-b { animation-delay: 1.2s; }
-  .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.8s ease-in-out infinite; }
-  .float-heart { transform-box: fill-box; transform-origin: center; animation: floaty 6.5s ease-in-out infinite; }
-  .steam { animation: twinkle 2.2s ease-in-out infinite; }
-
-  .super-slot { animation: fly 4.6s ease-in-out infinite; }
-  .cape { transform-box: fill-box; transform-origin: 50% 0%; animation: flap 1.3s ease-in-out infinite; }
-  .hand { transform-box: fill-box; transform-origin: 50% 20%; animation: typehand 0.42s ease-in-out infinite; }
-  .hand-r { animation-delay: 0.12s; }
-  .key { transform-box: fill-box; transform-origin: center bottom; animation: tap 0.7s ease-in-out infinite; }
-  .screen-line { transform-box: fill-box; transform-origin: left center; animation: typeLine 3.6s ease-in-out infinite; }
-  .logo-heart { display: inline-block; animation: floaty 3.4s ease-in-out infinite; }
 }
 
 @keyframes ghostShake {

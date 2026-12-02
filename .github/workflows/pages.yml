@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - cursor/dotime-phase1-site-dc1c
+      - cursor/motion-upgrade-dc1c
   workflow_dispatch:
 
 permissions:

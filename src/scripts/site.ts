@@ -1,5 +1,13 @@
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+if (!reduce) {
+  import('./motion')
+    .then((mod) => mod.start())
+    .catch(() => {
+      document.querySelectorAll('.reveal').forEach((node) => node.classList.add('is-in'));
+    });
+}
+
 const revealAll = () => {
   document.querySelectorAll('.reveal').forEach((node) => node.classList.add('is-in'));
 };

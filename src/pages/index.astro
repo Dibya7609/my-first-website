@@ -73,7 +73,18 @@ const shouts = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="pain-story">
+    <div class="story-flyer" id="story-flyer" aria-hidden="true">
+      <svg viewBox="0 0 120 140">
+        <g data-part="cape">
+          <path d="M28 48 C8 78 10 110 24 128 C36 100 44 78 52 70 Z" fill="#e23d4a" stroke="#26133e" stroke-width="3"/>
+          <path d="M48 46 C70 80 78 112 62 130 C52 100 48 78 46 68 Z" fill="#c42d3c" stroke="#26133e" stroke-width="3"/>
+        </g>
+        <path d="M30 58 c0 -28 10 -44 30 -44 s30 16 30 44 v28 c-6 -6 -10 4 -16 -2 s-10 6 -16 -2 -8 4 -14 2 -8 2 -14 2 z" fill="#fff" stroke="#26133e" stroke-width="3"/>
+        <circle cx="52" cy="52" r="3" fill="#26133e"/>
+        <circle cx="70" cy="52" r="3" fill="#26133e"/>
+      </svg>
+    </div>
     <div class="wrap">
       <div class="split">
         <div class="reveal">
@@ -112,11 +123,11 @@ const shouts = [
   <div class="wrap" style="margin-top:-1.2rem;margin-bottom:1rem;">
     <section class="stats" aria-label="Work so far">
       <ul>
-        <li><strong>9,870+</strong><span>guests satisfied</span></li>
-        <li><strong>87+</strong><span>properties served</span></li>
-        <li><strong>$16,000+</strong><span>in Airbnb claims won. Largest single claim $9,000.</span></li>
-        <li><strong>4.94</strong><span>average guest rating across portfolios</span></li>
-        <li><strong>2,500+</strong><span>guest conversations handled monthly</span></li>
+        <li><strong class="stat-num" data-count="9870" data-suffix="+">9,870+</strong><span>guests satisfied</span></li>
+        <li><strong class="stat-num" data-count="87" data-suffix="+">87+</strong><span>properties served</span></li>
+        <li><strong class="stat-num" data-prefix="$" data-count="16000" data-suffix="+">$16,000+</strong><span>in Airbnb claims won. Largest single claim $9,000.</span></li>
+        <li><strong class="stat-num" data-count="4.94" data-decimals="2">4.94</strong><span>average guest rating across portfolios</span></li>
+        <li><strong class="stat-num" data-count="2500" data-suffix="+">2,500+</strong><span>guest conversations handled monthly</span></li>
       </ul>
     </section>
   </div>
