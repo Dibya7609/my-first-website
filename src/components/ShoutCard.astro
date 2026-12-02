@@ -8,58 +8,58 @@ interface Props {
 const { title, lines, index, tone } = Astro.props;
 ---
 
-<article class={`shout reveal ${tone}`} data-shout style={`--i:${index}`}>
-  <div class="shout-ghost" aria-hidden="true">
-    <svg class="rig" viewBox="0 0 160 176">
-      <g data-part="arm-l">
-        <path d="M38 108 q-24 -6 -18 -28" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-        <path d="M38 108 q-24 -6 -18 -28" fill="none" stroke="#26133e" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <g data-part="arm-r">
-        <path d="M122 108 q26 4 18 -26" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-        <path d="M122 108 q26 4 18 -26" fill="none" stroke="#26133e" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <g data-part="body">
-        <path d="M34 86 c0 -40 16 -62 46 -62 s46 22 46 62 v42 c-8 -10 -16 6 -24 -2 s-16 8 -24 -2 -16 8 -24 -2 -14 8 -20 4 z" fill="#fff" stroke="#26133e" stroke-width="3"/>
-        <ellipse cx="52" cy="100" rx="6" ry="3.5" fill="#f15f8c" opacity=".75"/>
-        <ellipse cx="108" cy="100" rx="6" ry="3.5" fill="#f15f8c" opacity=".75"/>
-        {tone === 'owner' && <path d="M68 28 h24 v12 h-8 v8 h-8 v-8 h-8 z" fill="#f15f8c" stroke="#26133e" stroke-width="2"/>}
-        {tone === 'guest' && <rect x="112" y="96" width="22" height="16" rx="3" fill="#ffdd65" stroke="#26133e" stroke-width="2"/>}
-        {tone === 'crew' && <rect x="114" y="102" width="20" height="14" rx="3" fill="#7ec8e3" stroke="#26133e" stroke-width="2"/>}
-        {tone === 'life' && <path d="M118 92 c-6 -8 -16 1 -8 10 c6 7 8 8 8 8 s2 -1 8 -8 c8 -9 -2 -18 -8 -10 z" fill="#f15f8c"/>}
-      </g>
-      <g data-part="brow-l">
-        <path d="M48 68 q10 -10 18 2" fill="none" stroke="#26133e" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <g data-part="brow-r">
-        <path d="M94 70 q10 -12 18 0" fill="none" stroke="#26133e" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <g data-part="eyes">
-        <ellipse cx="62" cy="84" rx="5" ry="6" fill="#26133e"/>
-        <ellipse cx="98" cy="84" rx="5" ry="6" fill="#26133e"/>
-      </g>
-      <g data-part="mouth-shut">
-        <path d="M70 102 q10 10 22 0" fill="none" stroke="#26133e" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <g data-part="mouth-open">
-        <ellipse cx="81" cy="106" rx="10" ry="8" fill="#26133e"/>
-        <ellipse cx="81" cy="108" rx="6" ry="4" fill="#f15f8c"/>
-      </g>
-      <g data-part="bang" stroke="#26133e" stroke-width="3" stroke-linecap="round">
-        <path d="M18 46 l8 16"/>
-        <path d="M30 34 l4 18"/>
-        <path d="M138 40 l-8 16"/>
-        <path d="M148 58 l-6 14"/>
-      </g>
-    </svg>
-  </div>
-  <h3>{title}</h3>
-  <div class="shout-bubble" data-part="bubble">
-    <p class="shout-mark" aria-hidden="true">!!</p>
-    <ul class="shout-lines">
-      {lines.map((line) => (
-        <li>{line}</li>
-      ))}
-    </ul>
+<article class={`shout ${tone}`} data-shout style={`--i:${index}`}>
+  <div class="shout-stage">
+    <div class="comic" data-part="bubble">
+      <p class="shout-mark" aria-hidden="true">!!</p>
+      <ul class="shout-lines">
+        {lines.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="shout-ghost" aria-hidden="true">
+      <svg class="rig" viewBox="0 0 160 176">
+        <g data-part="arm-l">
+          <path d="M34 112 q-28 -8 -16 -36" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+          <path d="M34 112 q-28 -8 -16 -36" fill="none" stroke="#26133e" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g data-part="arm-r">
+          <path d="M126 110 q30 2 16 -34" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+          <path d="M126 110 q30 2 16 -34" fill="none" stroke="#26133e" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g data-part="body">
+          <path d="M32 90 c0 -44 18 -66 48 -66 s48 22 48 66 v44 c-8 -10 -16 8 -26 -2 s-16 10 -24 -2 -16 10 -24 -2 -14 8 -22 4 z" fill="#fff" stroke="#26133e" stroke-width="3"/>
+          <ellipse cx="50" cy="104" rx="7" ry="4" fill="#f15f8c"/>
+          <ellipse cx="110" cy="104" rx="7" ry="4" fill="#f15f8c"/>
+          {tone === 'owner' && <path d="M66 22 h28 v14 h-10 v10 h-8 v-10 h-10 z" fill="#f15f8c" stroke="#26133e" stroke-width="2"/>}
+          {tone === 'guest' && <rect x="114" y="96" width="26" height="18" rx="3" fill="#ffdd65" stroke="#26133e" stroke-width="2"/>}
+          {tone === 'crew' && <rect x="116" y="100" width="24" height="16" rx="3" fill="#7ec8e3" stroke="#26133e" stroke-width="2"/>}
+          {tone === 'life' && <path d="M120 90 c-7 -10 -18 1 -9 12 c6 8 9 9 9 9 s2 -1 9 -9 c9 -11 -2 -22 -9 -12 z" fill="#f15f8c"/>}
+        </g>
+        <g data-part="brow-l">
+          <path d="M46 64 q12 -4 20 8" fill="none" stroke="#26133e" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g data-part="brow-r">
+          <path d="M94 72 q10 -12 22 -2" fill="none" stroke="#26133e" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g data-part="eyes">
+          <ellipse cx="60" cy="86" rx="5.5" ry="6.5" fill="#26133e"/>
+          <ellipse cx="100" cy="86" rx="5.5" ry="6.5" fill="#26133e"/>
+        </g>
+        <g data-part="mouth-shut">
+          <path d="M68 108 q8 4 16 -2 q6 6 14 0" fill="none" stroke="#26133e" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g data-part="mouth-open">
+          <ellipse cx="82" cy="112" rx="14" ry="11" fill="#26133e"/>
+          <ellipse cx="82" cy="116" rx="8" ry="5" fill="#f15f8c"/>
+        </g>
+        <g data-part="bang" stroke="#26133e" stroke-width="3.5" stroke-linecap="round">
+          <path d="M14 48 l10 18"/><path d="M28 32 l4 20"/>
+          <path d="M136 36 l-10 18"/><path d="M150 54 l-8 16"/>
+        </g>
+      </svg>
+    </div>
+    <p class="shout-name">{title}</p>
   </div>
 </article>
