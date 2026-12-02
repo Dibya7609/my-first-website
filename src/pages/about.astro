@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import WhoScene from '../components/art/WhoScene.astro';
+import { href } from '../site';
+---
+
+<Base
+  title="About | DoTime — Dibya Chowdhury and Hurain"
+  description="DoTime is Dibya Chowdhury and Hurain, a husband-and-wife team. Dotime LLC is a Wyoming limited liability company offering white-label vacation rental operations support."
+  path="/about/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Hi, we're Dibya and Hurain</p>
+      <h1>A husband-and-wife team in your corner.</h1>
+      <p class="lede">We're your behind-the-scenes partners for the moving parts of vacation rental management. More breathing room for you. Thoughtful care for everyone counting on you.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0.4rem;">
+    <div class="wrap split">
+      <div class="frame reveal">
+        <WhoScene />
+      </div>
+      <div class="reveal">
+        <h2>Think of us as your extra set of hands.</h2>
+        <p>We're a husband-and-wife team who learn your processes, adapt to your style, and help keep your daily operations moving. You stay in the loop while we follow through on the details.</p>
+        <p>From the guest inbox to the cleaner, the owner, and the handyman, we help protect the reputation you've worked so hard to build.</p>
+        <p class="quote">Just vacation sellers to the amazing vacation sellers who work hard to create people's most beautiful memories. We work to gift them vacations and work to death to make sure your reputation stays high across homeowners, vendors, guests, and local businesses.</p>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:1.6rem;">
+      <div class="prose reveal">
+        <h2>The company</h2>
+        <p>The legal name is Dotime LLC, a Wyoming limited liability company. The brand on this site is DoTime. Dibya Chowdhury and Hurain, a husband-and-wife team, run it.</p>
+        <p>We work remotely, inside your tools. The Sheridan address in the footer is the company address for Dotime LLC. It is not a guest check-in desk.</p>
+        <h2>How it feels to work with us</h2>
+        <div class="step-grid">
+          <article class="step">
+            <b>01. Tell us what you need</b>
+            <p>Let's talk about your portfolio, your busiest hours, and the work you'd love to hand off.</p>
+          </article>
+          <article class="step">
+            <b>02. We learn your way</b>
+            <p>We get to know your tools, standards, and communication style, so the support feels like you. An NDA comes first.</p>
+          </article>
+          <article class="step">
+            <b>03. You get room to breathe</b>
+            <p>We handle the agreed daily work, keep you updated, and grow alongside your business. The first 30 days are free.</p>
+          </article>
+        </div>
+        <h2>What we will not pretend</h2>
+        <p>We are not a 24/7 call center, and we do not sell a cheap overnight shift. Starter and Growth are 10 hours a day. Pro is 13. Past work includes 9,870+ guests satisfied, 87+ properties served, 2,500+ guest conversations a month, a 4.94 average guest rating across portfolios, and $16,000+ in Airbnb claims won for clients, the largest of those $9,000. Those are records of work already done. They are not a promise about your next stay.</p>
+        <p>We do not publish guest quotes, partner logos, or certifications on this site.</p>
+        <p><a class="btn accent" href={href('/contact/')}>Let's have a conversation</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

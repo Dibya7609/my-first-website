@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import LaptopGhost from '../components/art/LaptopGhost.astro';
+import { CHECKS, SERVICES, href } from '../site';
+---
+
+<Base
+  title="Services | DoTime — vacation rental property management support"
+  description="Guest inbox, calendars, pricing, owner updates, maintenance, supplies, vendors, reviews, and claims. White-label STR operations in your tools, under your brand."
+  path="/services/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">What you actually get</p>
+      <h1>Vacation rental property management support, handled like you would.</h1>
+      <p class="lede">DoTime is the day-to-day team behind property managers. We are a short-term rental virtual assistant and Airbnb co-host support, working as your shadow. Same guests, same owners, same vendors. Your name on the thread.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:1rem;">
+    <div class="wrap">
+      <div class="note reveal">
+        <p><strong>White-label, on purpose.</strong> We work in the tools you already use, under your brand and your directions. We do not hand your homeowners a DoTime login page. You stay the person they trust. We stay in the work.</p>
+      </div>
+      <div class="card-grid" style="margin-top:1.2rem;">
+        {SERVICES.map((service) => (
+          <article class="card reveal">
+            <h2 style="font-size:1.25rem;">{service.name}</h2>
+            <p>{service.text}</p>
+          </article>
+        ))}
+      </div>
+      <article class="card reveal" style="margin-top:1rem;">
+        <h2 style="font-size:1.25rem;">And 30+ more day-to-day operations</h2>
+        <p>A property manager's day is full of small tasks that never make a brochure. We take the ones you want off your plate and do them the way you already do them. If a task is not on this list, ask. If it is part of running the homes, it is probably the work.</p>
+      </article>
+
+      <div class="split" style="margin-top:2rem;">
+        <div>
+          <h2>How the work is delivered</h2>
+          <p>Nothing is shipped. This is a remote service. You keep your accounts. We join the tools you choose.</p>
+          <ol>
+            <li>We talk about the portfolio, the busy hours, and the work you want to hand off.</li>
+            <li>You sign an NDA, and we agree what "done" looks like in your voice.</li>
+            <li>The first 30 days are free. No card is required.</li>
+            <li>Each coverage day, we handle the agreed operations and keep you in the loop with updates and reports.</li>
+          </ol>
+          <p>Starter and Growth include 10 hours of coverage a day. Pro includes 13 hours a day. <strong>This is not a 24/7 service.</strong> We do not publish a fixed number of days from the first call to the first shift, because we need the NDA and access to your tools first.</p>
+          <p>You can stop immediately, any time. Future months are not billed. The <a href={href('/refund/')}>Refund & Cancellation Policy</a> explains the current month.</p>
+          <ul class="checks">
+            {CHECKS.map((item) => (
+              <li><span class="check" aria-hidden="true">✓</span><span>{item}</span></li>
+            ))}
+          </ul>
+          <p style="margin-top:1rem;"><a class="btn" href={href('/pricing/')}>See monthly prices</a></p>
+        </div>
+        <div class="type-slot reveal">
+          <LaptopGhost />
+          <p class="lede" style="margin-top:0.8rem;">...what you handle in your day-to-day life, but with your directions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

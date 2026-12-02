@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { ADDRESS_LINES, EMAIL, LEGAL_NAME, PHONE_DISPLAY, PHONE_TEL, POLICY_DATE } from '../site';
+---
+
+<Base
+  title="Privacy Policy | DoTime"
+  description="What the DoTime contact form collects, why Dotime LLC uses it, and how to ask a privacy question. We do not sell personal information."
+  path="/privacy/"
+>
+  <header class="page-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Privacy Policy</p>
+      <h1>What we collect, and why.</h1>
+      <p class="lede">This policy is for the website of {LEGAL_NAME}. It is written in plain English. It is dated {POLICY_DATE}.</p>
+    </div>
+  </header>
+  <section class="section" style="padding-top:0;">
+    <div class="wrap narrow prose">
+      <h2>Who we are</h2>
+      <p>{LEGAL_NAME} is a Wyoming limited liability company. The brand is DoTime. You can reach us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>, or by mail at {ADDRESS_LINES[0]}, {ADDRESS_LINES[1]}, {ADDRESS_LINES[2]}.</p>
+      <h2>What the contact form collects</h2>
+      <p>If you send the form, we collect:</p>
+      <ul>
+        <li>your name</li>
+        <li>your email address</li>
+        <li>your phone number, if you choose to give one</li>
+        <li>the number of properties you tell us</li>
+        <li>the message you write</li>
+      </ul>
+      <p>That is the list. The form does not ask for a card number, a bank account, a password, or a government ID.</p>
+      <h2>Why we collect it</h2>
+      <p>We use it to read your request, reply, talk about a fit, and prepare a quote or a trial conversation. If you later become a client, we use your contact details to do the work you asked for and to send invoices. We do not use this form to take payment.</p>
+      <h2>We do not sell personal information</h2>
+      <p>We do not sell your information. We do not share it so other companies can market to you. We do not run an advertising network or a separate analytics tool on this website.</p>
+      <h2>Spam fields</h2>
+      <p>The form has a hidden field people are not asked to fill in. If that field is filled in, we treat the note as spam and we do not email it to ourselves. The form also waits a few seconds before it can be sent, which cuts down on instant spam.</p>
+      <h2>Hosting logs</h2>
+      <p>The company that hosts the website may keep ordinary server logs, such as an IP address, browser type, and the page requested, so the site can run and be protected. We do not use those logs to build an ad profile.</p>
+      <h2>Who else sees a form message</h2>
+      <p>The form is emailed to {EMAIL} through the host's mail feature. The host processes that delivery so the email can arrive. We may also share information if the law requires it.</p>
+      <h2>How long we keep it</h2>
+      <p>We keep inquiry emails long enough to answer you and for ordinary business records. Email {EMAIL} if you want us to delete an inquiry. We will delete it unless we have to keep it for a legal reason.</p>
+      <h2>Children</h2>
+      <p>This website is for property managers. It is not directed at children, and we do not knowingly collect information from children.</p>
+      <h2>Changes</h2>
+      <p>If we change this policy, we will post the new version on this page and change the date at the top.</p>
+      <h2>Privacy requests</h2>
+      <p>For a privacy question or a request about your information, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>. You can also write to {LEGAL_NAME}, {ADDRESS_LINES[0]}, {ADDRESS_LINES[1]}, {ADDRESS_LINES[2]}.</p>
+    </div>
+  </section>
+</Base>

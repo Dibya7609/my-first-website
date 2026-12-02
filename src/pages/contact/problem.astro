@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL, href } from '../../site';
+---
+
+<Base
+  title="Message not sent | DoTime"
+  description="The contact form could not send. Email hello@dotimellc.com or call +1 (307) 922-0995."
+  path="/contact/problem/"
+  noindex
+>
+  <header class="page-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Try once more</p>
+      <h1>We couldn't send that note.</h1>
+      <p class="lede">Check that your name, email, number of properties, and message are filled in. If you hit send the instant the page opened, wait a couple of seconds and try again. That short pause helps us ignore spam.</p>
+      <p>You can also email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>. Please don't send card or bank numbers either way.</p>
+      <p><a class="btn accent" href={href('/contact/')}>Return to the form</a></p>
+    </div>
+  </header>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL, href } from '../../site';
+---
+
+<Base
+  title="Message sent | DoTime"
+  description="Your note was sent to hello@dotimellc.com. DoTime will reply by email."
+  path="/contact/thanks/"
+  noindex
+>
+  <header class="page-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Got it</p>
+      <h1>Your note is on its way.</h1>
+      <p class="lede">We sent it to {EMAIL}. We'll reply by email. If you would rather talk now, call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>.</p>
+      <p>This message does not start the free trial and it does not start an invoice. We still need to agree to work together, and you still sign an NDA, before any of that.</p>
+      <p><a class="btn" href={href('/')}>Back to the homepage</a></p>
+    </div>
+  </header>
+</Base>

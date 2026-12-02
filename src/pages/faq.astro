@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL, FAQS, PHONE_DISPLAY, PHONE_TEL, href } from '../site';
+
+const tokens = [EMAIL, PHONE_DISPLAY, 'Pricing page', 'Refund & Cancellation Policy'] as const;
+---
+
+<Base
+  title="FAQ | DoTime — pricing, trial, hours, and how to start"
+  description="Answers about DoTime's white-label STR support: plans in USD, the 30-day free trial, coverage hours, cancellation, tools, onboarding, and Airbnb claims."
+  path="/faq/"
+  faq
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Plain answers</p>
+      <h1>Questions property managers actually ask.</h1>
+      <p class="lede">Short answers you can quote. If a detail is not here, it is because we would rather leave it out than guess.</p>
+    </div>
+  </header>
+  <section class="section" style="padding-top:0;">
+    <div class="wrap narrow">
+      {FAQS.map((item) => (
+        <article class="faq-item">
+          <h2>{item.q}</h2>
+          <p>
+            {item.a.split(new RegExp(`(${tokens.map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g')).map((part) => {
+              if (part === EMAIL) return <a href={`mailto:${EMAIL}`}>{part}</a>;
+              if (part === PHONE_DISPLAY) return <a href={`tel:${PHONE_TEL}`}>{part}</a>;
+              if (part === 'Pricing page') return <a href={href('/pricing/')}>{part}</a>;
+              if (part === 'Refund & Cancellation Policy') return <a href={href('/refund/')}>{part}</a>;
+              return part;
+            })}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

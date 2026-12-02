@@ -1,0 +1,48 @@
+---
+import { ADDRESS_LINES, EMAIL, LEGAL_NAME, NAV, PHONE_DISPLAY, PHONE_TEL, POLICIES, href } from '../site';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href={href('/')}>
+        <span class="logo-word">DoTime<span class="logo-heart" aria-hidden="true">♥</span></span>
+      </a>
+      <p class="fine">
+        <strong>{LEGAL_NAME}</strong><br />
+        A Wyoming limited liability company
+      </p>
+      <p class="fine">
+        {ADDRESS_LINES[0]}<br />
+        {ADDRESS_LINES[1]}<br />
+        {ADDRESS_LINES[2]}
+      </p>
+      <p class="fine">Company address for {LEGAL_NAME}. We work remotely, in your tools.</p>
+    </div>
+    <div>
+      <p class="fine"><strong>Talk to us</strong></p>
+      <ul class="footer-links">
+        <li><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></li>
+        <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+      </ul>
+      <ul class="footer-links">
+        <li><a href={href('/')}>Home</a></li>
+        {NAV.map((item) => (
+          <li><a href={href(item.href)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="fine"><strong>Policies</strong></p>
+      <ul class="policy-links">
+        {POLICIES.map((item) => (
+          <li><a href={href(item.href)}>{item.label}</a></li>
+        ))}
+      </ul>
+      <p class="fine">Payment is by invoice. We do not collect card or bank details on this website.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="copy">© 2026 {LEGAL_NAME}</p>
+  </div>
+</footer>

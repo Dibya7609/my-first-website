@@ -1,0 +1,25 @@
+# DoTime LLC — Apache rules for Namecheap public_html
+# Turn on the free AutoSSL / Let's Encrypt certificate in cPanel BEFORE this file
+# is live. The rule below sends every http and www request to https://dotimellc.com.
+# If the certificate is not active yet, that redirect will fail in the browser.
+
+Options -Indexes
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS + www → https://dotimellc.com in one hop
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.dotimellc.com$ [NC]
+  RewriteRule ^ https://dotimellc.com%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>

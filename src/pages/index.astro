@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import WhoScene from '../components/art/WhoScene.astro';
+import DeskScene from '../components/art/DeskScene.astro';
+import BeachScene from '../components/art/BeachScene.astro';
+import LaptopGhost from '../components/art/LaptopGhost.astro';
+import SuperheroGhost from '../components/art/SuperheroGhost.astro';
+import ShoutCard from '../components/ShoutCard.astro';
+import Plans from '../components/Plans.astro';
+import { CHECKS, SERVICES, href } from '../site';
+
+const shouts = [
+  {
+    title: 'Homeowner',
+    tone: 'owner' as const,
+    lines: ['Where is my Revenue?', 'My Bookings?', 'Inventory?', 'Payout?', '5-star review count?', 'Maintenance?', 'Owner report?'],
+  },
+  {
+    title: 'Guest',
+    tone: 'guest' as const,
+    lines: ["I can't find anything!", "Can't do it?", 'Connect it?', 'Figure it out?', 'Turn it on?', 'Toilet paper?', 'Stain on the floor?', 'Simple supplies?'],
+  },
+  {
+    title: 'Cleaner / Handyman',
+    tone: 'crew' as const,
+    lines: ['Can you confirm the cleaning is done?', 'Is the repair fixed?', 'Supplies ordered?', 'Trash out?', 'Linen ready?', 'When can I go?'],
+  },
+  {
+    title: 'Personal Life',
+    tone: 'life' as const,
+    lines: ['Are you free this weekend?', 'Listening to me?', 'Married to me or your guests?', 'Seriously?'],
+  },
+];
+---
+
+<Base
+  title="DoTime | Vacation rental operations support for property managers"
+  description="White-label operations support for vacation rental and Airbnb property managers. Guest inbox, calendars, vendors, and daily STR work. Plans from $570 USD per month."
+  path="/"
+  offers
+>
+  <section class="hero">
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">For the people who sell vacations</p>
+        <h1>You take care of the big picture. <span class="mark">We've got your back.</span></h1>
+        <p class="lede">DoTime is white-label operations support for vacation rental and Airbnb property managers. We handle the guest inbox, the calendar, the vendors, and the rest of the daily work in your tools, under your brand.</p>
+        <p>We're Dibya and Hurain, your behind-the-scenes partners. More breathing room for you. Thoughtful care for everyone counting on you.</p>
+        <div class="actions">
+          <a class="btn accent" href={href('/contact/')}>Let's have a conversation</a>
+          <a class="btn pink-outline" href={href('/pricing/')}>See plans and prices</a>
+        </div>
+      </div>
+      <div class="frame">
+        <WhoScene />
+      </div>
+    </div>
+  </section>
+
+  <section class="section lav">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2>Who we are?</h2>
+        <p class="quote">Just vacation sellers to the amazing vacation sellers who work hard to create people's most beautiful memories. We work to gift them vacations and work to death to make sure your reputation stays high across homeowners, vendors, guests, and local businesses.</p>
+        <p>Think of us as a short-term rental virtual assistant team that stays in your shadow. You keep the relationships. We keep the day moving.</p>
+      </div>
+      <div class="note reveal" style="--d:1">
+        <p><strong>Not a round-the-clock desk.</strong> Starter and Growth cover 10 hours a day. Pro covers 13. We are not a 24/7 service. The work is skilled people protecting the reputation you built.</p>
+        <p><a href={href('/pricing/')}>Plans start at $570 USD per month.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Sound familiar?</p>
+          <h2>Everyone needs a piece of you.</h2>
+          <p class="quote">When was the last time... I had a vacation? Ate on time? Turned off my phone? HAD A LIFE?</p>
+          <p>Guests, owners, cleaners, vendors. The questions don't stop just because you need a moment to yourself.</p>
+        </div>
+        <div class="frame reveal" style="--d:1">
+          <DeskScene />
+        </div>
+      </div>
+      <div class="shout-grid" id="shout-ghosts">
+        {shouts.map((shout, index) => (
+          <ShoutCard title={shout.title} lines={shout.lines} index={index} tone={shout.tone} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section lav">
+    <div class="wrap split">
+      <div class="frame reveal" id="beach-scene">
+        <BeachScene />
+      </div>
+      <div class="reveal" style="--d:1">
+        <p class="eyebrow">Here we are</p>
+        <h2>Here we are!</h2>
+        <p>We're a husband-and-wife team, and we will shadow you, be you, and protect your reputation across homeowners, guests, vendors, and local partners, by freeing up your time.</p>
+        <p class="quote">You get a vacation. We get paid. We both are HAPPY!</p>
+        <p class="quote">Our mind is calm. Yours too can be!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="margin-top:-1.2rem;margin-bottom:1rem;">
+    <section class="stats" aria-label="Work so far">
+      <ul>
+        <li><strong>9,870+</strong><span>guests satisfied</span></li>
+        <li><strong>87+</strong><span>properties served</span></li>
+        <li><strong>$16,000+</strong><span>in Airbnb claims won. Largest single claim $9,000.</span></li>
+        <li><strong>4.94</strong><span>average guest rating across portfolios</span></li>
+        <li><strong>2,500+</strong><span>guest conversations handled monthly</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">What we offer</p>
+        <h2>What we offer. We handle all...</h2>
+        <p class="lede">...what you handle in your day-to-day life, but with your directions.</p>
+      </div>
+      <div class="offer-layout" style="margin-top:1.4rem;">
+        <ul class="card-grid" style="list-style:none;margin:0;padding:0;">
+          {SERVICES.map((service, i) => (
+            <li class="card reveal" style={`--d:${i % 3}`}>
+              <h3>{service.name}</h3>
+              <p>{service.text}</p>
+            </li>
+          ))}
+          <li class="card reveal">
+            <h3>30+ more day-to-day operations</h3>
+            <p>The smaller tasks that fill a property manager's day, done your way. The full list of how we work is on the services page.</p>
+          </li>
+        </ul>
+        <div class="type-slot reveal" id="laptop-ghost">
+          <LaptopGhost />
+        </div>
+      </div>
+      <div class="split" style="margin-top:2rem;">
+        <div class="super-slot reveal" id="superhero-ghost">
+          <SuperheroGhost />
+        </div>
+        <div class="reveal" style="--d:1">
+          <p class="quote">You are the Super Human who created all these... we are just your Shadows.</p>
+          <ul class="checks">
+            {CHECKS.map((item) => (
+              <li><span class="check" aria-hidden="true">✓</span><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:2.2rem;">
+        <h2>Real monthly plans</h2>
+        <p>Every price is a flat fee in USD, billed monthly by invoice. There is no card checkout on this site. The plans differ by portfolio size and hours of coverage, not by a cheaper overnight shift.</p>
+        <Plans />
+        <p style="margin-top:1rem;">Over 100 properties? <a href={href('/contact/')}>Ask for a custom quote.</a> We tell you the monthly fee in USD before any invoice, and you can say no.</p>
+        <div class="note" style="margin-top:1rem;">
+          <p><strong>30 days free.</strong> No card required. You commit to working together and sign an NDA. After the trial, the plan you choose is billed monthly by invoice. You can stop any time. <a href={href('/pricing/')}>Full trial, billing, and cancellation terms</a> sit on the pricing page, next to the plans.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <p class="eyebrow">A little more DoTime</p>
+      <h2>So Supperrzzz... Let's hop on a call and sort out our issues together!</h2>
+      <p>Thanks for Being with us!</p>
+      <div class="actions" style="justify-content:center;">
+        <a class="btn accent" href={href('/contact/')}>Hop on a call</a>
+        <a class="btn" href={href('/about/')}>Meet Dibya and Hurain</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL, LEGAL_NAME, PHONE_DISPLAY, PHONE_TEL, POLICY_DATE } from '../site';
+---
+
+<Base
+  title="Refund & Cancellation Policy | DoTime"
+  description="Cancel DoTime any time. Service stops when you say so. No billing for future months. How the current month, refunds, and timing work."
+  path="/refund/"
+>
+  <header class="page-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Refund &amp; Cancellation Policy</p>
+      <h1>We don't make anyone stay. We make them want to.</h1>
+      <p class="lede">You can end the service immediately, any time. This policy is dated {POLICY_DATE}. It covers fees you pay {LEGAL_NAME}. It does not cover guest payments, owner payouts, or Airbnb claim money. Those stay in the accounts and platforms you already use.</p>
+    </div>
+  </header>
+  <section class="section" style="padding-top:0;">
+    <div class="wrap narrow prose">
+      <h2>How to cancel</h2>
+      <p>Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a> and say you want to cancel. You do not need a special phrase or a notice period. We confirm by email, and the work stops that day.</p>
+      <h2>Future months</h2>
+      <p>We do not invoice any month after the month you cancel. There is no lock-in contract, and service does not keep running in the background after you tell us to stop.</p>
+      <h2>The current month</h2>
+      <p>
+        <!-- CONFIRM WITH DIBYA -->
+        If you cancel partway through a month, we bill only the days before the cancellation day. That amount is a daily share of the plan's monthly fee: the monthly fee divided by the number of days in that month, times the days already started. If you already paid for days after the cancellation day, we refund that unused part. If we have not invoiced that month yet, we invoice only the days already started, and we send no invoice if paid work has not started.
+      </p>
+      <h2>The free trial</h2>
+      <p>The 30-day trial is free, and no card is taken for it. If you stop during the trial, before any paid invoice, there is no charge and no refund to send.</p>
+      <h2>Billing questions</h2>
+      <p>Questions about an invoice, a cancellation, or a refund go to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>. Write from the email we already use with you, and include the name on the account, so we can find the right invoice.</p>
+      <h2>Refund method and timing</h2>
+      <p>When a refund is due, we start it within 10 business days after the confirmation email. The refund goes back by the same method you used to pay the invoice. We will tell you the date we sent it. Your bank can take more days to show the money. We do not control that extra bank time.</p>
+      <p>If an invoice for the current month is still unpaid when you cancel, we replace it with the smaller current-month amount described above, or we void it if no paid day has started. We do not ask you to pay a future month in order to cancel.</p>
+    </div>
+  </section>
+</Base>

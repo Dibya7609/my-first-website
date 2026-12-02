@@ -1,0 +1,19 @@
+---
+import { PLANS, href, money } from '../site';
+---
+
+<div class="plan-grid">
+  {PLANS.map((plan) => (
+    <article class="plan reveal" id={plan.slug}>
+      <h2>{plan.name}</h2>
+      <p class="price">{money(plan.price)} <span class="per">per month</span></p>
+      <p>{plan.blurb}</p>
+      <ul>
+        <li>{plan.propertiesLabel}</li>
+        <li>{plan.hours} hours of coverage a day</li>
+        <li>Billed monthly by invoice</li>
+      </ul>
+      <a class="btn" href={href('/contact/')}>Ask about {plan.name}</a>
+    </article>
+  ))}
+</div>

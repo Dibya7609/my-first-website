@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { ADDRESS_LINES, EMAIL, LEGAL_NAME, PHONE_DISPLAY, PHONE_TEL, POLICY_DATE, href } from '../site';
+---
+
+<Base
+  title="Terms and Conditions | DoTime"
+  description="Terms for using the DoTime website and for operations support from Dotime LLC, a Wyoming limited liability company. Invoices, cancellation, and Wyoming law."
+  path="/terms/"
+>
+  <header class="page-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Terms and Conditions</p>
+      <h1>The rules for this site and for the work.</h1>
+      <p class="lede">These terms are between you and {LEGAL_NAME}. They are in plain English. They are dated {POLICY_DATE}. They are not a substitute for advice from your own lawyer.</p>
+    </div>
+  </header>
+  <section class="section" style="padding-top:0;">
+    <div class="wrap narrow prose">
+      <h2>The business</h2>
+      <p>The legal entity is {LEGAL_NAME}, a Wyoming limited liability company. The brand is DoTime. You may also see the names Do Time and Dotime. The company address is {ADDRESS_LINES[0]}, {ADDRESS_LINES[1]}, {ADDRESS_LINES[2]}. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Phone <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>.</p>
+      <h2>The website</h2>
+      <p>This website describes white-label operations support for vacation rental and Airbnb property managers. It is information and a way to contact us. It is not an online store. Do not misuse the contact form, and do not send unlawful content. We can ignore messages that look like spam.</p>
+      <h2>The service</h2>
+      <p>If we work together, we handle day-to-day operations you and we agree: guest communication, reservations and calendars, pricing and listing support, owner updates, maintenance follow-up, supplies, cleaner and vendor coordination, reviews, claims, and other daily tasks in that same work. How a month is delivered is described on the <a href={href('/services/')}>services page</a>.</p>
+      <p>We work in your tools, under your brand, and under your directions. You remain the decision maker for your business, your listings, and your guests. You only give us access you are allowed to give.</p>
+      <h2>Hours</h2>
+      <p>Starter and Growth include 10 hours of coverage a day. Pro includes 13 hours a day. A custom quote can set different hours, and we will say so in writing before you are invoiced. DoTime is not a 24/7 service. We are not an emergency dispatcher.</p>
+      <h2>Trial</h2>
+      <p>The trial is 30 days free. No card is required. You commit to working together and you sign an NDA. The trial starts when we agree and the NDA is signed, not when you send the contact form. You may stop during the trial. If you stop before a paid invoice, there is nothing to charge.</p>
+      <h2>Price and payment</h2>
+      <p>Published plans are flat monthly fees in USD: Starter $570 for up to 35 properties, Growth $1,000 for up to 50 properties, and Pro $1,700 for up to 100 properties. Larger portfolios are quoted in USD before any invoice. Payment is by invoice. This website does not take card or bank details and does not run a checkout.</p>
+      <p>Service continues month to month until you cancel. Each paid month is billed by invoice. Pay the invoice by the method and the date written on it. We do not keep a card on file through this website.</p>
+      <h2>Cancellation</h2>
+      <p>There is no lock-in contract. You can end the service immediately, any time, by email or phone. Service stops when you tell us. We do not bill future months. The current month is handled as the <a href={href('/refund/')}>Refund & Cancellation Policy</a> describes.</p>
+      <h2>What we do not promise</h2>
+      <p>We do not promise a guest rating, a revenue number, an occupancy rate, or the outcome of an Airbnb claim. Figures on this site, including claims we have won and the average guest rating across portfolios, describe past work. They are not a forecast for your homes.</p>
+      <h2>Your part</h2>
+      <p>You give us accurate information about the portfolio and the way you want the work done. You keep ownership of your accounts. You review the updates we send. If a direction would break a platform rule or the law, we can decline that direction.</p>
+      <h2>Limitation of liability</h2>
+      <p>We provide operations support under your direction. To the fullest extent the law allows, {LEGAL_NAME} is not liable for indirect or consequential losses, lost profits, or guest disputes that come from following your instructions or from a platform's own decision. If we are found liable for something we did wrong, the total liability is limited to the fees you paid us for the three months before the claim. Some places do not allow these limits. Where that is true, the limit applies only as far as the law allows. Nothing here limits liability that the law says cannot be limited.</p>
+      <h2>Disputes and Wyoming law</h2>
+      <p>If something goes wrong, contact us first at {EMAIL} or {PHONE_DISPLAY} and tell us what happened. We will try to work it out. These terms are governed by the laws of the State of Wyoming, without using conflict-of-law rules to pick another state's law. Disputes we cannot solve by talking will be handled in the state or federal courts located in Wyoming.</p>
+      <h2>Changes</h2>
+      <p>If we change these terms, we will post the new version on this page and change the date at the top. The terms that applied when a month started keep applying to that month, unless we and you agree otherwise in writing.</p>
+      <h2>Contact</h2>
+      <p>{LEGAL_NAME}, {ADDRESS_LINES[0]}, {ADDRESS_LINES[1]}, {ADDRESS_LINES[2]}. <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>.</p>
+    </div>
+  </section>
+</Base>

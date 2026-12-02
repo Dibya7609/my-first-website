@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Plans from '../components/Plans.astro';
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL, href } from '../site';
+---
+
+<Base
+  title="Pricing | DoTime — monthly USD plans for STR operations"
+  description="Starter $570 USD, Growth $1,000 USD, Pro $1,700 USD per month. Billed by invoice. 30 days free, no card. Not a 24/7 service. Cancel any time."
+  path="/pricing/"
+  offers
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">USD, monthly, by invoice</p>
+      <h1>Simple monthly plans for STR operations.</h1>
+      <p class="lede">Three flat fees. The work is the same kind of daily operations support. Plans differ by how many properties they cover and how many hours a day we are on it.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0.5rem;">
+    <div class="wrap">
+      <Plans />
+      <article class="card reveal" style="margin-top:1rem;">
+        <h2>Over 100 properties</h2>
+        <p>Tell us the portfolio size. We reply with a custom monthly fee in USD before any invoice is sent. You can say no. There is no online checkout, so a quote is just a conversation until you agree.</p>
+        <p><a class="btn" href={href('/contact/')}>Request a custom quote</a></p>
+      </article>
+
+      <div class="note reveal" style="margin-top:1.2rem;">
+        <h2>30 days free</h2>
+        <ul>
+          <li>The trial lasts 30 days.</li>
+          <li>No card is required. This website never asks for a card or a bank account.</li>
+          <li>You commit to working together, and you sign an NDA.</li>
+          <li>After the trial, the plan you choose is billed monthly by invoice, in USD, at the price on this page.</li>
+          <li>You can stop during the trial. If you stop before a paid invoice, there is nothing to charge.</li>
+          <li>Sending the contact form does not start the trial and does not start billing. The trial starts when we agree and the NDA is signed.</li>
+        </ul>
+      </div>
+
+      <div class="prose reveal" style="margin-top:1.2rem;">
+        <h2>How billing works</h2>
+        <p>Service continues month to month until you cancel. Each paid month is billed by an invoice in USD. There is no card on file with this website and no automatic card charge.</p>
+        <p>Coverage is 10 hours a day on Starter and Growth, and 13 hours a day on Pro. DoTime is not a 24/7 service.</p>
+        <p>The prices on this page are the monthly service fees. We agree the plan with you before the first paid invoice.</p>
+        <h2>Cancellation, next to the price</h2>
+        <p>There is no lock-in contract. You can end the service immediately, any time, by emailing <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or calling <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>. Service stops when you say so. We do not bill future months.</p>
+        <p>How the current month is billed, how a refund is sent, and how long that takes are in the <a href={href('/refund/')}>Refund & Cancellation Policy</a>. The <a href={href('/terms/')}>Terms and Conditions</a> and <a href={href('/privacy/')}>Privacy Policy</a> sit in the footer of every page, including this one.</p>
+        <h2>What a month includes</h2>
+        <p>Guest communication, reservations and calendars, pricing and listing support, owner updates, maintenance follow-up, supplies, cleaner and vendor coordination, reviews, claims, and the other daily operations we agree. The <a href={href('/services/')}>services page</a> describes how the work is delivered. You stay in the loop. We follow your directions, in your tools, under your brand.</p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { ADDRESS_LINES, CALENDLY_URL, EMAIL, LEGAL_NAME, PHONE_DISPLAY, PHONE_TEL, href } from '../site';
+---
+
+<Base
+  title="Contact | DoTime — call, email, or send a note"
+  description="Call +1 (307) 922-0995, email hello@dotimellc.com, or send the form. No card or bank fields. Dotime LLC, 30 N Gould St Ste R, Sheridan, WY 82801."
+  path="/contact/"
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">We read every note</p>
+      <h1>Let's talk about the work on your plate.</h1>
+      <p class="lede">Tell us how many properties you have and what you want off your desk. Sending this form does not start billing and does not start the 30-day trial. That starts only after we agree to work together and you sign an NDA.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0.4rem;">
+    <div class="wrap split">
+      <div>
+        <h2>Reach {LEGAL_NAME}</h2>
+        <ul class="contact-list">
+          <li>Phone: <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></li>
+          <li>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li>
+            Address:<br />
+            {ADDRESS_LINES[0]}<br />
+            {ADDRESS_LINES[1]}<br />
+            {ADDRESS_LINES[2]}
+          </li>
+        </ul>
+        <p>A Wyoming limited liability company. The address is the company address on our records. We work remotely for property managers. It is not a guest check-in location.</p>
+        <p>For a billing or cancellation question, use the same phone and email. The <a href={href('/refund/')}>Refund & Cancellation Policy</a> says what happens next.</p>
+      </div>
+      <div>
+        <div class="note preview-note" data-preview-note hidden>
+          <h2>This preview cannot send the form</h2>
+          <p>You are on the GitHub Pages preview. The form is handled by <code>contact.php</code> on the live site, and GitHub Pages does not run PHP. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>. On dotimellc.com the form is the one that sends.</p>
+        </div>
+        <form class="form" action={href('/contact.php')} method="post" data-contact-form>
+          <h2>Write to us</h2>
+          <label>
+            Name (required)
+            <input name="name" type="text" autocomplete="name" required maxlength="120" />
+          </label>
+          <label>
+            Email (required)
+            <input name="email" type="email" autocomplete="email" required maxlength="200" />
+          </label>
+          <label>
+            Phone (optional)
+            <input name="phone" type="tel" autocomplete="tel" maxlength="30" />
+          </label>
+          <label>
+            Number of properties (required)
+            <input name="properties" type="number" inputmode="numeric" min="1" max="100000" required />
+          </label>
+          <label>
+            Message (required)
+            <textarea name="message" required maxlength="4000"></textarea>
+          </label>
+          <div class="hp" aria-hidden="true">
+            <label>
+              Company website
+              <input name="company_website" type="text" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <input type="hidden" name="started_at" value="" />
+          <button class="btn accent" type="submit">Send the note</button>
+          <p class="form-note">We ask for your name, email, phone if you want to leave it, the number of properties, and a message, so we can reply. Please do not put card or bank numbers in the message. We do not take payment here. The <a href={href('/privacy/')}>Privacy Policy</a> says what we do with this note. If the send button is faster than you are, wait a couple of seconds and try again. That pause is the spam check.</p>
+          <noscript>
+            <p class="form-note">The spam check needs JavaScript to stamp the time you opened the page. You can still email {EMAIL} or call {PHONE_DISPLAY}.</p>
+          </noscript>
+        </form>
+        {CALENDLY_URL && (
+          <div style="margin-top:1.2rem;">
+            <h2>Book a time</h2>
+            <div class="calendly-inline-widget" data-url={CALENDLY_URL} style="min-width:280px;height:700px;"></div>
+            <script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
